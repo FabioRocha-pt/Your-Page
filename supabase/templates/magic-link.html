@@ -1,0 +1,49 @@
+<!--
+  Supabase → Authentication → Emails → Magic Link → Message body
+
+  Uses {{ .TokenHash }} rather than {{ .ConfirmationURL }} on purpose: it
+  lands on our own /auth/callback as a normal query string, which the server
+  can read directly. The default ConfirmationURL returns the session in a URL
+  fragment, which servers cannot see at all — /auth/callback copes with that
+  too, but only after a client-side round trip.
+
+  Set the subject to:  Your YourPage sign-in link
+-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#08080a;padding:32px 16px;margin:0;">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;background:#111115;border:1px solid rgba(255,255,255,.12);border-radius:20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;">
+
+  <tr><td style="padding:30px 28px 0;">
+    <div style="color:#ff9d47;font-size:11px;letter-spacing:.16em;text-transform:uppercase;">YourPage</div>
+    <div style="color:#f7f7f8;font-size:27px;font-weight:800;letter-spacing:-.04em;padding-top:10px;line-height:1.1;">
+      Your stage is one tap away.
+    </div>
+    <div style="color:#a4a4ae;font-size:14px;line-height:1.65;padding-top:12px;">
+      Press the button to sign in. No password to remember — this link is the
+      proof, and it only works once.
+    </div>
+  </td></tr>
+
+  <tr><td style="padding:24px 28px 0;">
+    <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email&next=/dashboard"
+       style="display:inline-block;background:#ff6a00;color:#0b0b0d;font-weight:800;font-size:15px;text-decoration:none;padding:15px 24px;border-radius:999px;">
+      Sign in to YourPage
+    </a>
+  </td></tr>
+
+  <tr><td style="padding:22px 28px 0;">
+    <div style="color:#6b6b7a;font-size:12px;line-height:1.7;">
+      Button not working? Paste this into your browser:<br>
+      <span style="color:#a4a4ae;word-break:break-all;">{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&amp;type=email&amp;next=/dashboard</span>
+    </div>
+  </td></tr>
+
+  <tr><td style="padding:22px 28px 28px;">
+    <div style="border-top:1px solid rgba(255,255,255,.10);padding-top:18px;color:#6b6b7a;font-size:12px;line-height:1.7;">
+      This link expires in one hour. If you did not ask to sign in, ignore this
+      email — nobody can reach your account without it.
+    </div>
+  </td></tr>
+
+</table>
+</td></tr></table>

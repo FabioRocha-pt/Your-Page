@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+# every env file except the committed template
+.env
+.env.*
+!.env.example
+.data
+*.tsbuildinfo
+next-env.d.ts

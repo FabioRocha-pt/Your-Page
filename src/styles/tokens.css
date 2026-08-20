@@ -1,0 +1,35 @@
+/* ============================================================
+   YourPage — design tokens
+   Ported from yourpage_landing_v3_standalone.html and extended
+   with builder / lab / commerce surfaces.
+   ============================================================ */
+:root{
+  --bg:#08080a; --surface:#111115; --surface2:#17171d;
+  --glass:rgba(18,18,23,.58); --glass2:rgba(255,255,255,.07);
+  --text:#f7f7f8; --muted:#a4a4ae;
+  --line:rgba(255,255,255,.12); --soft:rgba(255,255,255,.04);
+  --orange:#ff6a00; --orange2:#ff9d47; --cyan:#39d7ff; --purple:#8a5cff;
+  --green:#3ddc97; --red:#ff5c6a;
+  --shadow:0 30px 90px rgba(0,0,0,.52);
+  --nav:rgba(12,12,15,.72); --chip:rgba(255,255,255,.08); --invert:#0b0b0d;
+  --radius:28px; --radius-sm:18px;
+  --font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.75,.2,1);
+}
+html[data-theme="light"]{
+  --bg:#f3f1ee; --surface:#ffffff; --surface2:#f7f5f2;
+  --glass:rgba(255,255,255,.72); --glass2:rgba(0,0,0,.04);
+  --text:#17171b; --muted:#676772;
+  --line:rgba(10,10,20,.11); --soft:rgba(0,0,0,.035);
+  --shadow:0 30px 80px rgba(37,30,22,.14);
+  --nav:rgba(250,248,245,.77); --chip:rgba(0,0,0,.06); --invert:#fff;
+}
+
+/* Accent presets — used by published pages + the builder theme control */
+[data-accent="ember"]  { --orange:#ff6a00; --orange2:#ff9d47; }
+[data-accent="ultra"]  { --orange:#8a5cff; --orange2:#b79cff; }
+[data-accent="acid"]   { --orange:#c9f24d; --orange2:#e2ff90; }
+[data-accent="ice"]    { --orange:#39d7ff; --orange2:#95e9ff; }
+[data-accent="rose"]   { --orange:#ff4d8d; --orange2:#ff92b6; }
+[data-accent="chrome"] { --orange:#c9ccd6; --orange2:#eef0f5; }
