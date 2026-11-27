@@ -162,7 +162,7 @@ STRIPE_SECRET_KEY=sk_live_…
 STRIPE_WEBHOOK_SECRET=whsec_…
 STRIPE_PRICE_PRO_MONTHLY=price_…      # optional — inline price data is used if absent
 NEXT_PUBLIC_APP_URL=https://yourpage.app
-SESSION_SECRET=<a long random string>
+
 ```
 
 Point a Stripe webhook at `/api/webhooks/stripe` for

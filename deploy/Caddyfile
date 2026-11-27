@@ -1,0 +1,7 @@
+# Caddy reverse proxy — issues and renews the Let's Encrypt cert itself.
+# Replace the hostname, then: sudo cp deploy/Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy
+# (If Caddy already serves other sites, paste just this block into the existing file.)
+yourpage.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000
+}
